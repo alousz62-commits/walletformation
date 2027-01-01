@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Playlist Mobile</title>
+    <style>
+        /* Réinitialisation de base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+            padding-bottom: 30px;
+        }
+
+         header {
+            background: linear-gradient(135deg, #fb0000 0%, #0000fb 100%);
+            color: white;
+            align-items: stretch; 
+            padding-left: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Bouton Menu Burger */
+        .burger-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 40px;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .burger-btn span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background-color: white;
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        /* Animation du burger en croix quand ouvert */
+        .burger-btn.active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .burger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .burger-btn.active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Logo pleine hauteur situé juste après le burger */
+        .logo-left {
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        /* Titre de la bannière */
+        .header-title {
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Menu déroulant mobile */
+        .mobile-nav {
+            position: fixed;
+            top: 94px; /* Juste sous le header */
+            left: 0;
+            width: 100%;
+            background-color: #27273d;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            z-index: 99;
+        }
+
+        .mobile-nav.open {
+            max-height: 420px; /* Hauteur suffisante pour afficher les liens */
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            padding: 10px 0;
+        }
+
+        .mobile-nav li a {
+            display: block;
+            padding: 14px 24px;
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background-color 0.2s;
+        }
+
+        .mobile-nav li:last-child a {
+            border-bottom: none;
+        }
+
+        .mobile-nav li a:active,
+        .mobile-nav li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Conteneur principal pour mobile */
+        main {
+            padding: 20px 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Style général des containers (cartes) */
+        .audio-card {
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .audio-card:active {
+            transform: scale(0.98);
+        }
+
+        .card-header {
+           display: flex;
+           
+            
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        
+        .card-icon {
+            width: 162px;
+           
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            
+           
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        
+
+        /* Couleurs différentes pour chaque container */
+        .card-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-2 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #333;
+        }
+
+        .card-2 .card-icon {
+            background-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .card-3 {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .card-4 {
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+        }
+        .card-10 {
+            background: linear-gradient(135deg, #f4f4f9 0%, #f4f4f9 100%);
+        }
+        .card-11 {
+            background: linear-gradient(135deg, #fdfdfd 0%, #d8dad7 100%);
+        }
+         .card-12 {
+            background: linear-gradient(135deg, #000000 0%, #040404 100%);
+        }
+        .card-13 {
+            background: linear-gradient(135deg, #fb0000 0%, #0000fb 100%);
+        }
+
+
+        .display-area {
+  position: relative;
+   background-color: black;
+   
+            width: 400px;
+            height: 560px;
+            padding: 5px;
+            margin: 5px;
+            border-radius: 0px;
+            border: 0px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+           
+  
+  overflow: hidden;
+}
+
+.viewer-img {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+ object-fit: cover;
+  opacity: 0; /* Cachées par défaut */
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Classe pour afficher l'image sélectionnée */
+.viewer-img.active {
+  opacity: 1;
+  z-index: 10;
+}
+
+    </style>
+</head>
+
+
+<body>
+
+    <header>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+
+
+
+        <div class="logo-container">
+            
+            <img src="images/titreindex.png" alt="Logo" class="logo">
+           
+            
+        </div>
+        <img src="images/logo.svg" width="106" alt="Logoet" class="logo-right" >
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#section-1">1. start</a></li>
+            <li><a href="#section-2">2. tableau fde</a></li>
+            <li><a href="#section-3">3. fdp</a></li>
+            <li><a href="#section-4">4. mémorisation</a></li>
+            <li><a href="#section-5">5. cdp</a></li>
+            <li><a href="#section-2">6. console</a></li>
+            <li><a href="#section-3">7. omron</a></li>
+            <li><a href="#section-4">8. gsmr</a></li>
+        </ul>
+    </nav>
+
+   
+    <main>
+
+        <section class="audio-card card-13" id="section-1">
+            <div class="card-header">
+                <span class="card-icon">
+                    <h1>wallet formation</h1>
+                <p>page web de revision des agents de navette.  </p>
+                </span>
+                
+            </div>
+            
+        </section>
+
+         <section class="audio-card card-10" id="section-1">
+            <div class="card-header">
+                <span class="card-icon">
+                <center><img src="images/inter.png" width="420"></center>
+                </span>
+                
+            </div>
+            
+        </section>
+       
+        <section class="audio-card card-10" id="section-2">
+            <div class="card-header">
+                <span class="card-icon">
+                <center><img src="images/imgtableau.png" width="420"></center>
+                </span>
+                
+            </div>
+            
+        </section>
+
+        
+        <section class="audio-card card-12" id="section-3">
+           <div class="card-header">
+                <span class="card-icon">
+                <center><img src="images/imgdiag.jpg" width="420"></center>
+                </span>
+                
+            </div>
+        </section>
+
+        
+        <section class="audio-card card-12" id="section-4">
+           <div class="card-header">
+            <div>
+                            <div><a href="javascript:void(0)"  onclick="showImage(1, this)"><img src="images/fdppanel1.png" width="100"></a></div>
+                        
+                            <div><a href="javascript:void(0)"  onclick="showImage(2, this)"><img src="images/fdppanel2.png" width="100"></a></div>
+                        
+                            <div><a href="javascript:void(0)"  onclick="showImage(3, this)"><img src="images/fdppanel3.png" width="100"></a></div>
+                        
+                            <div><a href="javascript:void(0)"  onclick="showImage(4, this)"><img src="images/fdppanel4.png" width="100"></a></div>
+                        
+                            <div><a href="javascript:void(0)"  onclick="showImage(5, this)"><img src="images/fdppanel5.png" width="100"></a></div>
+                        
+                           
+                        
+                    </div>
+                     <div class="display-area">
+                        <H4>&#8592;&nbsp;CLIQUER SUR LE FDP POUR LA DESCRIPTION</H4>
+   
+  <img src="images/imgfond1.png" id="img1" class="viewer-img">
+  <img src="images/imgfond2.png" id="img2" class="viewer-img">
+  <img src="images/imgfond3.png" id="img3" class="viewer-img">
+  <img src="images/imgfond4.png" id="img4" class="viewer-img">
+  <img src="images/imgfond5.png" id="img5" class="viewer-img">
+  
+    
+</div>
+                
+                    
+                
+                
+                 
+                    
+                    
+            </div>
+        </section>
+
+        
+          
+        
+
+    </main>
+
+    <script>
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+
+        // Ouvre ou ferme le menu au clic sur le bouton burger
+        burgerBtn.addEventListener('click', () => {
+            const isOpen = mobileNav.classList.toggle('open');
+            burgerBtn.classList.toggle('active', isOpen);
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Ferme automatiquement le menu lorsqu'on clique sur un lien
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                burgerBtn.classList.remove('active');
+                burgerBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+    <script>
+        function showImage(index, btnElement) {
+            // 1. Gestion des IMAGES : On retire 'active' de partout et on l'ajoute à la cible
+            const images = document.querySelectorAll('.viewer-img');
+            images.forEach(img => img.classList.remove('active'));
+            
+            const targetImg = document.getElementById('img' + index);
+            if(targetImg) targetImg.classList.add('active');
+
+            // 2. Gestion des BOUTONS : On retire 'active' de tous les boutons
+            const buttons = document.querySelectorAll('.controls button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // On ajoute 'active' au bouton cliqué
+            btnElement.classList.add('active');
+        }
+
+        
+    </script>
+ 
+<script src="js/showImage.js"></script>
+
+</body>
+</html>
