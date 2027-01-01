@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ma Playlist Mobile</title>
+    <title>WALLET formation</title>
     <style>
         /* Réinitialisation de base */
         * {
@@ -151,7 +151,7 @@
         }
 
         /* Style général des containers (cartes) */
-        .audio-card {
+        .form-card {
             border-radius: 16px;
             padding: 20px;
             color: white;
@@ -159,7 +159,7 @@
             transition: transform 0.2s ease;
         }
 
-        .audio-card:active {
+        .form-card:active {
             transform: scale(0.98);
         }
 
@@ -295,18 +295,18 @@
    
     <main>
 
-        <section class="audio-card card-13" id="section-1">
-            <div class="card-header">
-                <span class="card-icon">
+        <section class="form-card card-13" id="section-1">
+            <div >
+                
                     <h3>wallet formation</h3>
                 <p>page de revision F.D.E  </p>
-                </span>
+                
                 
             </div>
             
         </section>
 
-         <section class="audio-card card-10" id="section-1">
+         <section class="form-card card-10" id="section-1">
             <div class="card-header">
                 
                 <img src="images/inter.png" width="300">
@@ -316,7 +316,7 @@
             
         </section>
        
-        <section class="audio-card card-10" id="section-2">
+        <section class="form-card card-10" id="section-2">
             <div class="card-header">
                 
                 <center><img src="images/imgtableau.png" width="300"></center>
@@ -327,7 +327,7 @@
         </section>
 
         
-        <section class="audio-card card-12" id="section-3">
+        <section class="form-card card-12" id="section-3">
            <div class="card-header">
                 
                 <center><img src="images/imgdiag.jpg" width="300"></center>
@@ -337,7 +337,7 @@
         </section>
 
         
-        <section class="audio-card card-12" id="section-4">
+        <section class="form-card card-12" id="section-4">
            <div class="card-header">
             <div>
                             <div><a href="javascript:void(0)"  onclick="showImage(1, this)"><img src="images/fdppanel1.png" width="100"></a></div>
@@ -354,7 +354,7 @@
                         
                     </div>
                      <div class="display-area">
-                        <h5>&#8592;&nbsp;CLIQUER SUR LE FDP POUR LA DESCRIPTION</h5>
+                        <h5><img src="images/fleche.png" width="20" style="text-align: center;">&nbsp;CLIQUER SUR LE FDP POUR LA DESCRIPTION</h5>
    
   <img src="images/imgfond1.png" id="img1" class="viewer-img">
   <img src="images/imgfond2.png" id="img2" class="viewer-img">
@@ -380,46 +380,9 @@
 
     </main>
 
-    <script>
-        const burgerBtn = document.getElementById('burgerBtn');
-        const mobileNav = document.getElementById('mobileNav');
+    
 
-        // Ouvre ou ferme le menu au clic sur le bouton burger
-        burgerBtn.addEventListener('click', () => {
-            const isOpen = mobileNav.classList.toggle('open');
-            burgerBtn.classList.toggle('active', isOpen);
-            burgerBtn.setAttribute('aria-expanded', isOpen);
-        });
-
-        // Ferme automatiquement le menu lorsqu'on clique sur un lien
-        mobileNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileNav.classList.remove('open');
-                burgerBtn.classList.remove('active');
-                burgerBtn.setAttribute('aria-expanded', 'false');
-            });
-        });
-    </script>
-    <script>
-        function showImage(index, btnElement) {
-            // 1. Gestion des IMAGES : On retire 'active' de partout et on l'ajoute à la cible
-            const images = document.querySelectorAll('.viewer-img');
-            images.forEach(img => img.classList.remove('active'));
-            
-            const targetImg = document.getElementById('img' + index);
-            if(targetImg) targetImg.classList.add('active');
-
-            // 2. Gestion des BOUTONS : On retire 'active' de tous les boutons
-            const buttons = document.querySelectorAll('.controls button');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            
-            // On ajoute 'active' au bouton cliqué
-            btnElement.classList.add('active');
-        }
-
-        
-    </script>
- 
+ <script src="js/menu.js"></script>
 <script src="js/showImage.js"></script>
 
 </body>
